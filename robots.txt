@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kopisenja.example/sitemap.xml
+Sitemap: https://fajarfaturrahman06-a11y.github.io/kopi-senja-landing-page/sitemap.xml
