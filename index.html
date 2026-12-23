@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Kopi Senja — kedai kopi artisan di Malang. Menu, reservasi meja, dan cerita di balik biji kopi pilihan.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#3b2416">
-  <!-- Keamanan: batasi sumber script/style/gambar yang boleh dimuat browser.
+  <meta name="theme-color" content="#120b07">
+  <!-- Keamanan: batasi sumber script/style/gambar/font yang boleh dimuat browser.
        Ganti domain canonical & og:url setelah website punya domain sendiri. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; base-uri 'self'; form-action 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://images.unsplash.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self'; base-uri 'self'; form-action 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://fajarfaturrahman06-a11y.github.io/kopi-senja-landing-page/">
   <!-- Open Graph & Twitter Card: tampilan saat link dibagikan -->
@@ -18,9 +18,11 @@
   <meta property="og:title" content="Kopi Senja — Kedai Kopi Artisan Malang">
   <meta property="og:description" content="Biji kopi pilihan petani Jawa Timur, disangrai segar, diseduh presisi. Lihat menu dan reservasi meja.">
   <meta property="og:url" content="https://fajarfaturrahman06-a11y.github.io/kopi-senja-landing-page/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kopi Senja — Kedai Kopi Artisan Malang">
   <meta name="twitter:description" content="Biji kopi pilihan petani Jawa Timur, disangrai segar, diseduh presisi.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?q=80&w=1200&auto=format&fit=crop">
   <title>Kopi Senja — Kedai Kopi Artisan Malang</title>
   <!-- Structured data: membantu Google memahami ini bisnis kedai kopi -->
   <script type="application/ld+json">
@@ -35,6 +37,10 @@
     "servesCuisine": "Coffee"
   }
   </script>
+  <!-- Font: Fraunces (display serif) + Manrope (teks) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -47,7 +53,7 @@
         <li><a href="#tentang">Tentang</a></li>
         <li><a href="#menu">Menu</a></li>
         <li><a href="#testimoni">Testimoni</a></li>
-        <li><a href="#reservasi">Reservasi</a></li>
+        <li><a href="#reservasi" class="nav-cta">Reservasi</a></li>
       </ul>
       <!-- Tombol hamburger hanya tampil di layar kecil (lihat style.css) -->
       <button class="hamburger" id="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
@@ -60,8 +66,8 @@
     <!-- ===== HERO ===== -->
     <section class="hero" id="beranda">
       <div class="container hero-content">
-        <p class="hero-tag">Kedai Kopi Artisan — Malang</p>
-        <h1>Senja terbaik ditemani secangkir kopi terbaik.</h1>
+        <p class="hero-tag"><span class="hero-tag-line" aria-hidden="true"></span>Kedai Kopi Artisan — Malang</p>
+        <h1>Senja terbaik ditemani <em>secangkir kopi</em> terbaik.</h1>
         <p class="hero-desc">Biji kopi pilihan dari petani Jawa Timur, disangrai segar setiap minggu, diseduh dengan presisi oleh barista kami.</p>
         <div class="hero-actions">
           <a href="#menu" class="btn btn-primary">Lihat Menu</a>
@@ -73,19 +79,37 @@
           <div><strong data-count="49" data-decimal="1">0</strong><span>Rating Pelanggan</span></div>
         </div>
       </div>
+      <a href="#tentang" class="scroll-cue" aria-label="Gulir ke bagian Tentang">
+        <span class="scroll-cue-dot" aria-hidden="true"></span>
+      </a>
     </section>
+
+    <!-- ===== PITA TEKS BERJALAN (dekoratif) ===== -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Sangrai Segar</span><span class="marquee-dot">✦</span>
+        <span>Biji Petani Jawa Timur</span><span class="marquee-dot">✦</span>
+        <span>Barista Bersertifikat SCA</span><span class="marquee-dot">✦</span>
+        <span>Est. 2019 — Malang</span><span class="marquee-dot">✦</span>
+        <span>Sangrai Segar</span><span class="marquee-dot">✦</span>
+        <span>Biji Petani Jawa Timur</span><span class="marquee-dot">✦</span>
+        <span>Barista Bersertifikat SCA</span><span class="marquee-dot">✦</span>
+        <span>Est. 2019 — Malang</span><span class="marquee-dot">✦</span>
+      </div>
+    </div>
 
     <!-- ===== TENTANG ===== -->
     <section class="section" id="tentang">
       <div class="container about-grid">
-        <div class="about-visual" aria-hidden="true">
-          <div class="cup">☕</div>
-          <p>Est. 2019 — Malang, Jawa Timur</p>
-        </div>
-        <div>
+        <figure class="about-visual reveal">
+          <img class="about-img-main" src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?q=80&w=1200&auto=format&fit=crop" alt="Barista menuang kopi seduh manual ke dalam cangkir keramik" loading="lazy">
+          <img class="about-img-small" src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=800&auto=format&fit=crop" alt="Biji kopi sangrai pilihan" loading="lazy">
+          <figcaption class="about-badge">Est. 2019<span>Malang, Jawa Timur</span></figcaption>
+        </figure>
+        <div class="reveal">
           <p class="section-tag">Tentang Kami</p>
-          <h2>Dari kebun petani lokal, ke cangkir Anda.</h2>
-          <p>Kopi Senja bermula dari kecintaan pada kopi robusta dan arabika Jawa Timur. Kami bekerja sama langsung dengan 14 keluarga petani di Dampit dan lereng Arjuno, memastikan harga yang adil dan kualitas biji yang konsisten.</p>
+          <h2>Dari kebun petani lokal, <em>ke cangkir Anda.</em></h2>
+          <p class="about-lead">Kopi Senja bermula dari kecintaan pada kopi robusta dan arabika Jawa Timur. Kami bekerja sama langsung dengan 14 keluarga petani di Dampit dan lereng Arjuno, memastikan harga yang adil dan kualitas biji yang konsisten.</p>
           <ul class="checklist">
             <li>Biji disangrai segar setiap Senin &amp; Kamis</li>
             <li>Barista bersertifikat SCA</li>
@@ -99,9 +123,9 @@
     <!-- ===== MENU (di-render dari data di script.js) ===== -->
     <section class="section section-alt" id="menu">
       <div class="container">
-        <p class="section-tag center">Menu Kami</p>
-        <h2 class="center">Pilihan favorit pelanggan</h2>
-        <div class="filter-bar" role="group" aria-label="Filter kategori menu">
+        <p class="section-tag center reveal">Menu Kami</p>
+        <h2 class="center reveal">Pilihan <em>favorit</em> pelanggan</h2>
+        <div class="filter-bar reveal" role="group" aria-label="Filter kategori menu">
           <button class="filter-btn active" data-filter="semua">Semua</button>
           <button class="filter-btn" data-filter="kopi">Kopi</button>
           <button class="filter-btn" data-filter="nonkopi">Non-Kopi</button>
@@ -114,9 +138,9 @@
     <!-- ===== TESTIMONI (slider otomatis + manual) ===== -->
     <section class="section" id="testimoni">
       <div class="container">
-        <p class="section-tag center">Testimoni</p>
-        <h2 class="center">Kata mereka</h2>
-        <div class="slider">
+        <p class="section-tag center reveal">Testimoni</p>
+        <h2 class="center reveal">Kata <em>mereka</em></h2>
+        <div class="slider reveal">
           <div class="slider-track" id="sliderTrack"></div>
           <div class="slider-controls">
             <button id="prevSlide" aria-label="Testimoni sebelumnya">‹</button>
@@ -130,17 +154,17 @@
     <!-- ===== FAQ (accordion) ===== -->
     <section class="section section-alt" id="faq">
       <div class="container narrow">
-        <p class="section-tag center">Tanya Jawab</p>
-        <h2 class="center">Sering ditanyakan</h2>
-        <div class="faq-item">
+        <p class="section-tag center reveal">Tanya Jawab</p>
+        <h2 class="center reveal">Sering <em>ditanyakan</em></h2>
+        <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false">Apakah bisa reservasi untuk rombongan?<span>+</span></button>
           <div class="faq-a"><p>Bisa, untuk 8–30 orang. Isi form reservasi di bawah dan pilih jumlah tamu, tim kami akan menghubungi Anda untuk konfirmasi.</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false">Apakah tersedia biji kopi retail?<span>+</span></button>
           <div class="faq-a"><p>Tersedia kemasan 200 gram dan 1 kg, bisa digiling sesuai alat seduh Anda (espresso, V60, french press, tubruk).</p></div>
         </div>
-        <div class="faq-item">
+        <div class="faq-item reveal">
           <button class="faq-q" aria-expanded="false">Jam operasional Kopi Senja?<span>+</span></button>
           <div class="faq-a"><p>Senin–Jumat 08.00–22.00, Sabtu–Minggu 07.00–23.00 WIB.</p></div>
         </div>
@@ -148,11 +172,11 @@
     </section>
 
     <!-- ===== RESERVASI (form + validasi JavaScript) ===== -->
-    <section class="section" id="reservasi">
+    <section class="section reservasi" id="reservasi">
       <div class="container narrow">
-        <p class="section-tag center">Reservasi</p>
-        <h2 class="center">Pesan meja Anda</h2>
-        <form id="bookingForm" novalidate>
+        <p class="section-tag center reveal">Reservasi</p>
+        <h2 class="center reveal">Pesan <em>meja Anda</em></h2>
+        <form id="bookingForm" class="reveal" novalidate>
           <div class="form-row">
             <div class="form-group">
               <label for="nama">Nama lengkap</label>

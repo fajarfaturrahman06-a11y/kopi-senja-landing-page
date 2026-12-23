@@ -8,31 +8,40 @@
    5. FAQ accordion
    6. Validasi form reservasi
    7. Tombol kembali ke atas + tahun otomatis di footer
+   8. Animasi elemen muncul saat scroll (reveal)
    ============================================================ */
 
 "use strict";
+
+// Hormati pengguna yang mengatur "kurangi animasi" di perangkatnya.
+const kurangiAnimasi = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- 1. Navbar & hamburger ---------- */
 const header = document.getElementById("header");
 const hamburger = document.getElementById("hamburger");
 const navLinks = document.getElementById("navLinks");
+const backToTop = document.getElementById("backToTop");
 
 // Tambah kelas "scrolled" kalau halaman sudah digeser > 40px,
-// supaya navbar berubah dari transparan menjadi putih.
+// supaya navbar berubah dari transparan menjadi gelap berkaca.
 window.addEventListener("scroll", () => {
   header.classList.toggle("scrolled", window.scrollY > 40);
   backToTop.classList.toggle("show", window.scrollY > 600);
-});
+}, { passive: true });
 
 // Klik hamburger = buka/tutup menu di layar kecil.
 hamburger.addEventListener("click", () => {
   const terbuka = navLinks.classList.toggle("open");
   hamburger.setAttribute("aria-expanded", terbuka);
+  hamburger.setAttribute("aria-label", terbuka ? "Tutup menu navigasi" : "Buka menu navigasi");
 });
 
 // Klik salah satu link menu = menu mobile otomatis tertutup lagi.
 navLinks.addEventListener("click", (event) => {
-  if (event.target.tagName === "A") navLinks.classList.remove("open");
+  if (event.target.tagName === "A") {
+    navLinks.classList.remove("open");
+    hamburger.setAttribute("aria-expanded", "false");
+  }
 });
 
 /* ---------- 2. Animasi count-up statistik ---------- */
@@ -40,18 +49,22 @@ navLinks.addEventListener("click", (event) => {
 // dari 0 sampai angka tujuannya saat pertama kali terlihat.
 const counters = document.querySelectorAll("[data-count]");
 
+function formatAngka(el, nilai) {
+  const desimal = Number(el.dataset.decimal || 0); // mis. rating 49 -> 4,9
+  return desimal
+    ? (nilai / 10).toFixed(desimal).replace(".", ",")
+    : Math.round(nilai).toLocaleString("id-ID");
+}
+
 function animasikanAngka(el) {
   const target = Number(el.dataset.count);
-  const desimal = Number(el.dataset.decimal || 0); // mis. rating 49 -> 4,9
+  if (kurangiAnimasi) { el.textContent = formatAngka(el, target); return; }
   const durasi = 1400; // milidetik
   const mulai = performance.now();
 
   function langkah(sekarang) {
     const progres = Math.min((sekarang - mulai) / durasi, 1);
-    const nilai = target * progres;
-    el.textContent = desimal
-      ? (nilai / 10).toFixed(desimal).replace(".", ",")
-      : Math.round(nilai).toLocaleString("id-ID");
+    el.textContent = formatAngka(el, target * progres);
     if (progres < 1) requestAnimationFrame(langkah);
   }
   requestAnimationFrame(langkah);
@@ -72,24 +85,35 @@ counters.forEach((el) => pengamat.observe(el));
 /* ---------- 3. Data menu, render, dan filter ---------- */
 // Menu disimpan sebagai data (array of object), bukan ditulis satu-satu
 // di HTML. Jadi menambah menu cukup menambah satu baris di sini.
+// Foto: Unsplash (images.unsplash.com), parameter w=800 untuk kartu.
+const FOTO = (id) => `https://images.unsplash.com/photo-${id}?q=80&w=800&auto=format&fit=crop`;
 const MENU = [
   { nama: "Es Kopi Senja", kategori: "kopi", emoji: "🧊", harga: 22000,
+    gambar: FOTO("1461023058943-07fcbe16d735"), alt: "Es kopi susu dalam gelas tinggi",
     deskripsi: "Signature kami: espresso, susu segar, dan gula aren asli Dampit." },
   { nama: "V60 Arabika Arjuno", kategori: "kopi", emoji: "☕", harga: 28000,
+    gambar: FOTO("1442512595331-e89e73853f31"), alt: "Barista menyeduh kopi manual dengan dripper",
     deskripsi: "Seduh manual single origin, notes cokelat dan jeruk manis." },
   { nama: "Cappuccino", kategori: "kopi", emoji: "🥛", harga: 25000,
+    gambar: FOTO("1541167760496-1628856ab772"), alt: "Susu dituang ke cappuccino membentuk latte art",
     deskripsi: "Espresso double shot dengan busa susu lembut dan taburan kakao." },
   { nama: "Matcha Latte", kategori: "nonkopi", emoji: "🍵", harga: 26000,
+    gambar: FOTO("1515823064-d6e0c04616a7"), alt: "Matcha latte hijau dalam cangkir",
     deskripsi: "Matcha premium Uji, susu segar, tingkat manis bisa diatur." },
   { nama: "Cokelat Klasik", kategori: "nonkopi", emoji: "🍫", harga: 24000,
+    gambar: FOTO("1517578239113-b03992dcdd25"), alt: "Secangkir cokelat panas",
     deskripsi: "Cokelat pekat 70% dengan susu hangat, tidak terlalu manis." },
   { nama: "Red Velvet Latte", kategori: "nonkopi", emoji: "🍓", harga: 26000,
+    gambar: FOTO("1553530666-ba11a7da3888"), alt: "Minuman susu beri berwarna merah muda",
     deskripsi: "Manis lembut dengan aroma vanila, favorit untuk yang tidak minum kopi." },
   { nama: "Croissant Mentega", kategori: "makanan", emoji: "🥐", harga: 20000,
+    gambar: FOTO("1555507036-ab1f4038808a"), alt: "Croissant mentega keemasan",
     deskripsi: "Renyah di luar, lembut di dalam. Dipanggang segar tiap pagi." },
   { nama: "Nasi Ayam Sambal Matah", kategori: "makanan", emoji: "🍛", harga: 32000,
+    gambar: FOTO("1512058564366-18510be2db19"), alt: "Semangkuk nasi dengan lauk dan sambal",
     deskripsi: "Ayam goreng rempah, sambal matah segar, nasi pulen, lalapan." },
   { nama: "Pisang Goreng Madu", kategori: "makanan", emoji: "🍌", harga: 18000,
+    gambar: FOTO("1567620905732-2d1ec7ab7445"), alt: "Pancake pisang dengan siraman madu",
     deskripsi: "Pisang raja goreng dengan siraman madu dan wijen sangrai." },
 ];
 
@@ -105,14 +129,19 @@ function tampilkanMenu(kategori) {
     ? MENU
     : MENU.filter((item) => item.kategori === kategori);
 
-  menuGrid.innerHTML = terpilih.map((item) => `
-    <article class="menu-card">
-      <div class="menu-emoji">${item.emoji}</div>
-      <h3>${item.nama}</h3>
-      <p>${item.deskripsi}</p>
-      <div class="menu-foot">
-        <span class="menu-price">${formatRupiah(item.harga)}</span>
+  menuGrid.innerHTML = terpilih.map((item, i) => `
+    <article class="menu-card" style="animation-delay:${i * 70}ms">
+      <div class="menu-foto">
+        <img src="${item.gambar}" alt="${item.alt}" loading="lazy">
         <span class="menu-badge">${labelKategori[item.kategori]}</span>
+      </div>
+      <div class="menu-isi">
+        <h3>${item.nama}</h3>
+        <p>${item.deskripsi}</p>
+        <div class="menu-foot">
+          <span class="menu-price">${formatRupiah(item.harga)}</span>
+          <span class="menu-emoji" aria-hidden="true">${item.emoji}</span>
+        </div>
       </div>
     </article>
   `).join("");
@@ -144,7 +173,7 @@ const sliderDots = document.getElementById("sliderDots");
 // Bangun slide dan titik indikator dari data TESTIMONI.
 sliderTrack.innerHTML = TESTIMONI.map((t) => `
   <div class="slide">
-    <div class="stars">★★★★★</div>
+    <div class="stars" aria-hidden="true">★★★★★</div>
     <blockquote>"${t.teks}"</blockquote>
     <cite>${t.nama}</cite>
     <small>${t.peran}</small>
@@ -168,12 +197,22 @@ dots.forEach((dot, i) => dot.addEventListener("click", () => keSlide(i)));
 keSlide(0);
 
 // Geser otomatis tiap 5 detik; berhenti sementara saat kursor di atas slider.
-let timerSlider = setInterval(() => keSlide(slideAktif + 1), 5000);
-const sliderEl = document.querySelector(".slider");
-sliderEl.addEventListener("mouseenter", () => clearInterval(timerSlider));
-sliderEl.addEventListener("mouseleave", () => {
+// Tidak jalan sama sekali kalau pengguna mengurangi animasi.
+let timerSlider = null;
+function mulaiSlider() {
+  if (kurangiAnimasi || timerSlider) return;
   timerSlider = setInterval(() => keSlide(slideAktif + 1), 5000);
-});
+}
+function hentikanSlider() {
+  clearInterval(timerSlider);
+  timerSlider = null;
+}
+const sliderEl = document.querySelector(".slider");
+sliderEl.addEventListener("mouseenter", hentikanSlider);
+sliderEl.addEventListener("mouseleave", mulaiSlider);
+sliderEl.addEventListener("focusin", hentikanSlider);
+sliderEl.addEventListener("focusout", mulaiSlider);
+mulaiSlider();
 
 /* ---------- 5. FAQ accordion ---------- */
 // Klik pertanyaan: tutup yang lain, buka/tutup yang diklik.
@@ -212,6 +251,7 @@ function setError(idField, pesan) {
   const field = document.getElementById(idField);
   document.getElementById("error-" + idField).textContent = pesan;
   field.classList.toggle("invalid", Boolean(pesan));
+  field.setAttribute("aria-invalid", Boolean(pesan));
   return !pesan; // true kalau valid
 }
 
@@ -247,6 +287,22 @@ form.addEventListener("submit", (event) => {
 });
 
 /* ---------- 7. Kembali ke atas & tahun footer ---------- */
-const backToTop = document.getElementById("backToTop");
-backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+backToTop.addEventListener("click", () =>
+  window.scrollTo({ top: 0, behavior: kurangiAnimasi ? "auto" : "smooth" }));
 document.getElementById("year").textContent = new Date().getFullYear();
+
+/* ---------- 8. Reveal: elemen muncul saat masuk layar ---------- */
+const elemenReveal = document.querySelectorAll(".reveal");
+if (kurangiAnimasi || !("IntersectionObserver" in window)) {
+  elemenReveal.forEach((el) => el.classList.add("revealed"));
+} else {
+  const pengamatReveal = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        pengamatReveal.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+  elemenReveal.forEach((el) => pengamatReveal.observe(el));
+}
